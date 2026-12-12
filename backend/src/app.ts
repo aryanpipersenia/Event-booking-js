@@ -7,6 +7,7 @@ import { prisma } from './config/prisma';
 import { NotFoundError } from './errors/AppError';
 import { errorHandler } from './middleware/errorHandler';
 import { createAuthRouter } from './modules/auth/auth.routes';
+import { createBookingsRouter } from './modules/bookings/booking.routes';
 import { createEventsRouter } from './modules/events/event.routes';
 
 export interface AppDependencies {
@@ -37,6 +38,7 @@ export function createApp(deps: AppDependencies = {}): Express {
 
   app.use('/api/auth', createAuthRouter());
   app.use('/api/events', createEventsRouter(clock));
+  app.use('/api/bookings', createBookingsRouter(clock));
 
   app.use((_req: Request, _res: Response, next: NextFunction) => {
     next(new NotFoundError('Route not found'));
