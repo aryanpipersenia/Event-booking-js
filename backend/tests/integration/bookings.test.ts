@@ -8,15 +8,18 @@ describe('Bookings & Cancellation API (Integration)', () => {
   let currentTime = new Date('2027-01-01T10:00:00.000Z');
   const app = createApp({ clock: { now: () => currentTime } });
 
-  async function seedEvent(overrides?: Partial<{
-    eventCode: string;
-    dateTime: Date;
-    ticketPrice: number;
-    seatsAvailable: number;
-  }>) {
+  async function seedEvent(
+    overrides?: Partial<{
+      eventCode: string;
+      dateTime: Date;
+      ticketPrice: number;
+      seatsAvailable: number;
+    }>,
+  ) {
     return prisma.event.create({
       data: {
-        eventCode: overrides?.eventCode ?? `EVT-${Math.random().toString(36).slice(2, 8).toUpperCase()}`,
+        eventCode:
+          overrides?.eventCode ?? `EVT-${Math.random().toString(36).slice(2, 8).toUpperCase()}`,
         name: 'Symphony Live',
         venue: 'Grand Opera House',
         category: 'concert',
@@ -269,4 +272,3 @@ describe('Bookings & Cancellation API (Integration)', () => {
     });
   });
 });
-

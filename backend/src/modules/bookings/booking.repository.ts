@@ -1,15 +1,17 @@
 import { Booking, Event, Prisma, PrismaClient } from '@prisma/client';
-import {
-  AppError,
-  ConflictError,
-  ForbiddenError,
-  NotFoundError,
-} from '../../errors/AppError';
+import { AppError, ConflictError, ForbiddenError, NotFoundError } from '../../errors/AppError';
 
 export type BookingWithEvent = Booking & {
   event: Pick<
     Event,
-    'id' | 'eventCode' | 'name' | 'venue' | 'category' | 'dateTime' | 'ticketPrice' | 'seatsAvailable'
+    | 'id'
+    | 'eventCode'
+    | 'name'
+    | 'venue'
+    | 'category'
+    | 'dateTime'
+    | 'ticketPrice'
+    | 'seatsAvailable'
   >;
 };
 
@@ -21,11 +23,7 @@ export interface BookingRepository {
     now: Date,
   ): Promise<BookingWithEvent>;
   findByUserId(userId: string): Promise<BookingWithEvent[]>;
-  cancelBookingTransaction(
-    userId: string,
-    bookingId: string,
-    now: Date,
-  ): Promise<BookingWithEvent>;
+  cancelBookingTransaction(userId: string, bookingId: string, now: Date): Promise<BookingWithEvent>;
 }
 
 const EVENT_SUMMARY_SELECT = {
@@ -196,4 +194,3 @@ export class PrismaBookingRepository implements BookingRepository {
     );
   }
 }
-

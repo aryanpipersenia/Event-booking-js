@@ -99,4 +99,3 @@ export class EventService {
     return this.eventRepository.addSeats(id, seats);
   }
 }
-

@@ -1,4 +1,5 @@
 import { NextFunction, Request, Response } from 'express';
+import { getRequiredParam } from '../../utils/http';
 import { searchEventsQuerySchema } from './event.schemas';
 import { EventService } from './event.service';
 
@@ -35,7 +36,7 @@ export class EventController {
 
   update = async (req: Request, res: Response, next: NextFunction): Promise<void> => {
     try {
-      const eventId = String(req.params.id);
+      const eventId = getRequiredParam(req, 'id');
       const event = await this.eventService.updateEvent(eventId, req.body);
       res.status(200).json({ event });
     } catch (error) {
@@ -45,7 +46,7 @@ export class EventController {
 
   remove = async (req: Request, res: Response, next: NextFunction): Promise<void> => {
     try {
-      const eventId = String(req.params.id);
+      const eventId = getRequiredParam(req, 'id');
       await this.eventService.deleteEvent(eventId);
       res.status(200).json({ message: 'Event deleted successfully', id: eventId });
     } catch (error) {
@@ -55,7 +56,7 @@ export class EventController {
 
   addSeats = async (req: Request, res: Response, next: NextFunction): Promise<void> => {
     try {
-      const eventId = String(req.params.id);
+      const eventId = getRequiredParam(req, 'id');
       const event = await this.eventService.addSeats(eventId, req.body.seats);
       res.status(200).json({ event });
     } catch (error) {
@@ -63,4 +64,3 @@ export class EventController {
     }
   };
 }
-

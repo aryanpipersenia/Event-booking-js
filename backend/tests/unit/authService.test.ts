@@ -49,4 +49,3 @@ describe('AuthService (Unit)', () => {
     ).rejects.toThrow(UnauthorizedError);
   });
 });
-

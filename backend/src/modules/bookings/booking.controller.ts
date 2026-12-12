@@ -1,5 +1,5 @@
 import { NextFunction, Request, Response } from 'express';
-import { UnauthorizedError } from '../../errors/AppError';
+import { getAuthenticatedUser, getRequiredParam } from '../../utils/http';
 import { BookingService } from './booking.service';
 
 export class BookingController {
@@ -7,12 +7,10 @@ export class BookingController {
 
   book = async (req: Request, res: Response, next: NextFunction): Promise<void> => {
     try {
-      if (!req.user) {
-        throw new UnauthorizedError();
-      }
-      const eventId = String(req.params.id);
+      const currentUser = getAuthenticatedUser(req);
+      const eventId = getRequiredParam(req, 'id');
       const booking = await this.bookingService.bookTickets(
-        req.user.id,
+        currentUser.id,
         eventId,
         req.body.tickets,
       );
@@ -24,10 +22,8 @@ export class BookingController {
 
   myBookings = async (req: Request, res: Response, next: NextFunction): Promise<void> => {
     try {
-      if (!req.user) {
-        throw new UnauthorizedError();
-      }
-      const bookings = await this.bookingService.getMyBookings(req.user.id);
+      const currentUser = getAuthenticatedUser(req);
+      const bookings = await this.bookingService.getMyBookings(currentUser.id);
       res.status(200).json({ bookings });
     } catch (error) {
       next(error);
@@ -36,15 +32,12 @@ export class BookingController {
 
   cancel = async (req: Request, res: Response, next: NextFunction): Promise<void> => {
     try {
-      if (!req.user) {
-        throw new UnauthorizedError();
-      }
-      const bookingId = String(req.params.id);
-      const booking = await this.bookingService.cancelBooking(req.user.id, bookingId);
+      const currentUser = getAuthenticatedUser(req);
+      const bookingId = getRequiredParam(req, 'id');
+      const booking = await this.bookingService.cancelBooking(currentUser.id, bookingId);
       res.status(200).json({ booking });
     } catch (error) {
       next(error);
     }
   };
 }
-

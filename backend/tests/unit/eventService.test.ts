@@ -96,4 +96,3 @@ describe('EventService (Unit)', () => {
     expect(repo.delete).not.toHaveBeenCalled();
   });
 });
-

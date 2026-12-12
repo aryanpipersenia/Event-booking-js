@@ -11,4 +11,3 @@ export const bookTicketsSchema = z.object({
 });
 
 export type BookTicketsInput = z.infer<typeof bookTicketsSchema>;
-

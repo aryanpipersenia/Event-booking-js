@@ -22,4 +22,3 @@ export function createBookingsRouter(clock: Clock): Router {
 
   return router;
 }
-

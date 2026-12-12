@@ -79,4 +79,3 @@ export type CreateEventInput = z.infer<typeof createEventSchema>;
 export type UpdateEventInput = z.infer<typeof updateEventSchema>;
 export type AddSeatsInput = z.infer<typeof addSeatsSchema>;
 export type SearchEventsFilters = z.infer<typeof searchEventsQuerySchema>;
-

@@ -89,9 +89,7 @@ describe('GET /api/events/search (Integration)', () => {
     ]);
 
     const byDateRange = await request(app)
-      .get(
-        '/api/events/search?startDate=2027-04-01T00:00:00.000Z&endDate=2027-05-01T00:00:00.000Z',
-      )
+      .get('/api/events/search?startDate=2027-04-01T00:00:00.000Z&endDate=2027-05-01T00:00:00.000Z')
       .set('Authorization', `Bearer ${token}`);
     expect(byDateRange.status).toBe(200);
     expect(byDateRange.body.events).toHaveLength(1);
@@ -107,11 +105,8 @@ describe('GET /api/events/search (Integration)', () => {
     expect(badPrice.status).toBe(400);
 
     const badDate = await request(app)
-      .get(
-        '/api/events/search?startDate=2027-08-01T00:00:00.000Z&endDate=2027-02-01T00:00:00.000Z',
-      )
+      .get('/api/events/search?startDate=2027-08-01T00:00:00.000Z&endDate=2027-02-01T00:00:00.000Z')
       .set('Authorization', `Bearer ${token}`);
     expect(badDate.status).toBe(400);
   });
 });
-

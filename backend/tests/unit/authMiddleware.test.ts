@@ -36,4 +36,3 @@ describe('authorizeRole middleware (Unit)', () => {
     expect(next).toHaveBeenCalledWith();
   });
 });
-

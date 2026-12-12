@@ -91,4 +91,3 @@ export class PrismaEventRepository implements EventRepository {
     return count > 0;
   }
 }
-

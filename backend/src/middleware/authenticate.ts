@@ -58,4 +58,3 @@ export function authorizeRole(...allowedRoles: UserRole[]) {
     next();
   };
 }
-

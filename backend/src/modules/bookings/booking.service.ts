@@ -8,11 +8,7 @@ export class BookingService {
     private readonly clock: Clock,
   ) {}
 
-  async bookTickets(
-    userId: string,
-    eventId: string,
-    tickets: number,
-  ): Promise<BookingWithEvent> {
+  async bookTickets(userId: string, eventId: string, tickets: number): Promise<BookingWithEvent> {
     if (!Number.isInteger(tickets) || tickets < 1) {
       throw new ValidationError('Number of tickets must be a whole number of at least 1');
     }
@@ -30,11 +26,6 @@ export class BookingService {
   }
 
   async cancelBooking(userId: string, bookingId: string): Promise<BookingWithEvent> {
-    return this.bookingRepository.cancelBookingTransaction(
-      userId,
-      bookingId,
-      this.clock.now(),
-    );
+    return this.bookingRepository.cancelBookingTransaction(userId, bookingId, this.clock.now());
   }
 }
-

@@ -28,4 +28,3 @@ export class PrismaUserRepository implements UserRepository {
     return this.prisma.user.create({ data });
   }
 }
-

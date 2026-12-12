@@ -44,4 +44,3 @@ describe('BookingService (Unit)', () => {
     await expect(service.cancelBooking('other-user', 'b1')).rejects.toThrow(ForbiddenError);
   });
 });
-

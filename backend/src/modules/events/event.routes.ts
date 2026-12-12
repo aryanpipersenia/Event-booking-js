@@ -35,4 +35,3 @@ export function createEventsRouter(clock: Clock): Router {
 
   return router;
 }
-

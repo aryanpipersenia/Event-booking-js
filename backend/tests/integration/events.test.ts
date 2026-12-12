@@ -121,9 +121,7 @@ describe('Events CRUD & Add Seats API (Integration)', () => {
         ],
       });
 
-      const res = await request(app)
-        .get('/api/events')
-        .set('Authorization', `Bearer ${token}`);
+      const res = await request(app).get('/api/events').set('Authorization', `Bearer ${token}`);
 
       expect(res.status).toBe(200);
       expect(res.body.events).toHaveLength(2);
@@ -242,4 +240,3 @@ describe('Events CRUD & Add Seats API (Integration)', () => {
     });
   });
 });
-
