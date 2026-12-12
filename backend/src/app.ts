@@ -6,6 +6,7 @@ import { getEnvConfig } from './config/env';
 import { prisma } from './config/prisma';
 import { NotFoundError } from './errors/AppError';
 import { errorHandler } from './middleware/errorHandler';
+import { createAuthRouter } from './modules/auth/auth.routes';
 
 export interface AppDependencies {
   clock?: Clock;
@@ -31,6 +32,8 @@ export function createApp(_deps: AppDependencies = {}): Express {
       next(error);
     }
   });
+
+  app.use('/api/auth', createAuthRouter());
 
   app.use((_req: Request, _res: Response, next: NextFunction) => {
     next(new NotFoundError('Route not found'));
