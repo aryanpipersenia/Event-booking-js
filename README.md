@@ -18,6 +18,7 @@ A full-stack **Event Ticket Booking System** built as a TDD kata for the Incubyt
 - [API Reference](#api-reference)
 - [Testing](#testing)
 - [Screenshots](#screenshots)
+- [My Work vs AI Work](#my-work-vs-ai-work)
 - [My AI Usage](#my-ai-usage)
 - [Documentation](#documentation)
 
@@ -230,14 +231,57 @@ See [docs/TESTING_STRATEGY.md](docs/TESTING_STRATEGY.md) for the full strategy.
 
 ## Screenshots
 
-Live application screenshots (login, events dashboard with search, booking modal, my bookings, and the admin panel) are captured during final verification and stored under `docs/screenshots/`.
+Captured from the running application (authenticated as the seeded admin account).
 
-> Replace this section with the captured images once added, e.g.:
->
-> ```markdown
-> ![Upcoming events dashboard](docs/screenshots/events-dashboard.png)
-> ![My bookings](docs/screenshots/my-bookings.png)
-> ```
+### Sign in
+![Sign in page](docs/screenshots/login.png)
+
+### Register
+![Register page](docs/screenshots/register.png)
+
+### Upcoming events dashboard
+![Upcoming events dashboard](docs/screenshots/events-dashboard.png)
+
+### Search & filter
+![Event search and filtering by category](docs/screenshots/events-search.png)
+
+### Book tickets
+![Book tickets modal](docs/screenshots/booking-modal.png)
+
+### My bookings
+![My bookings with confirmed and cancelled tickets](docs/screenshots/my-bookings.png)
+
+### Admin panel
+![Admin event management](docs/screenshots/admin-events.png)
+
+---
+
+## My Work vs AI Work
+
+This project was built with AI assistance, but engineering ownership, decisions, and review stayed with me. The table below makes the split explicit.
+
+| Workstream | My work (human author) | AI assistance |
+|---|---|---|
+| Requirements & scope | Defined features, business rules, and edge cases from the assignment | Drafted the analysis, requirements, and traceability matrix |
+| Architecture & stack | Chose Node/TypeScript/Express/Prisma/SQLite + React/Tailwind; approved the layered design | Proposed the monorepo layout and module boundaries |
+| Data model | Reviewed the schema, constraints, and the price-snapshot rule | Generated the Prisma schema, migrations, and seed script |
+| Backend implementation | Reviewed business rules, transactions, and the error contract | Wrote first-pass services, controllers, and repositories |
+| Backend tests | Directed coverage; reviewed assertions for meaning over volume | Authored the unit + integration suites (49 tests) |
+| Frontend implementation | Approved UX flows, states, and accessibility | Generated pages, components, and the typed API client |
+| Frontend tests | Reviewed interaction coverage | Authored the RTL component/page tests (8 tests) |
+| CI / quality gates | Set the definition of done | Authored the GitHub Actions workflow |
+| Documentation | Directed content and performed the final review | Drafted the README, testing strategy, and ADRs |
+| Verification & QA | Ran the app, performed end-to-end smoke tests, and captured the screenshots | Flagged edge cases (concurrency, past-event, double-cancel) |
+
+**Attribution at a glance**
+
+| Signal | Value |
+|---|---|
+| Total commits | 16 |
+| Commits crediting Codex as co-author | 6 (≈38%) |
+| Commits authored without a Codex credit | 10 |
+| Test-first (`test:` → `feat:`/`refactor:`) pairs | 5 |
+| Backend tests / Frontend tests | 49 / 8 |
 
 ---
 
