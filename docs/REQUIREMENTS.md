@@ -57,31 +57,31 @@
 
 | Requirement | Implementation | Test Case | Status |
 |---|---|---|---|
-| FR-AUTH-01: User registration | Pending (`AuthController`, `AuthService`, `UserRepository`) | Pending (`auth.test.ts`) | Planned |
-| FR-AUTH-02: Password hashing & duplicate email check | Pending (`AuthService`, `UserRepository`) | Pending (`auth.test.ts`) | Planned |
-| FR-AUTH-03: User login & JWT issuance | Pending (`AuthController`, `AuthService`) | Pending (`auth.test.ts`) | Planned |
-| FR-AUTH-04: Invalid credentials rejection (`401`) | Pending (`AuthService`) | Pending (`auth.test.ts`) | Planned |
-| FR-AUTH-05: JWT authentication middleware | Pending (`authenticate.ts`) | Pending (`authMiddleware.test.ts`) | Planned |
-| FR-AUTH-06: Admin RBAC authorization middleware | Pending (`authorizeRole.ts`) | Pending (`authMiddleware.test.ts`) | Planned |
-| FR-EVT-01: Event model & schema constraints | Pending (DB schema + `Event` types) | Pending (`events.test.ts`) | Planned |
-| FR-EVT-02: Create event & unique eventCode (`POST /api/events`) | Pending (`EventService`, `EventRepository`) | Pending (`events.test.ts`) | Planned |
-| FR-EVT-03: List upcoming events (`GET /api/events`) | Pending (`EventService`, `EventRepository`) | Pending (`events.test.ts`) | Planned |
-| FR-EVT-04: Search & filter events (`GET /api/events/search`) | Pending (`EventService`, `EventRepository`) | Pending (`eventSearch.test.ts`) | Planned |
-| FR-EVT-05: Update event & unique code check (`PUT /api/events/:id`) | Pending (`EventService`, `EventRepository`) | Pending (`events.test.ts`) | Planned |
-| FR-EVT-06: Delete event (`DELETE /api/events/:id`) | Pending (`EventService`, `EventRepository`) | Pending (`events.test.ts`) | Planned |
-| FR-EVT-07: Add seats atomically (`POST /api/events/:id/add-seats`) | Pending (`EventService`, `EventRepository`) | Pending (`events.test.ts`) | Planned |
-| FR-BKG-01: Book tickets endpoint (`POST /api/events/:id/book`) | Pending (`BookingController`, `BookingService`) | Pending (`bookings.test.ts`) | Planned |
-| FR-BKG-02: Whole number `>= 1` ticket validation | Pending (`BookingService`, validation schema) | Pending (`bookings.test.ts`) | Planned |
-| FR-BKG-03: Reject exceeding `seatsAvailable` without mutation | Pending (`BookingService`, `BookingRepository`) | Pending (`bookings.test.ts`) | Planned |
-| FR-BKG-04: Reject booking past events | Pending (`BookingService`) | Pending (`bookings.test.ts`) | Planned |
-| FR-BKG-05: Transactional booking record & totalPrice snapshot | Pending (`BookingRepository`) | Pending (`bookings.test.ts`) | Planned |
-| FR-BKG-06: View user's bookings (`GET /api/bookings/me`) | Pending (`BookingService`, `BookingRepository`) | Pending (`bookings.test.ts`) | Planned |
-| FR-BKG-07: Cancel booking ownership, timing, double-cancel rules | Pending (`BookingService`) | Pending (`bookings.test.ts`) | Planned |
-| FR-BKG-08: Transactional cancellation & seat restoration | Pending (`BookingRepository`) | Pending (`bookings.test.ts`) | Planned |
-| FR-FE-01: Register & Login UI | Pending (`RegisterPage`, `LoginPage`) | Pending (`AuthForms.test.tsx`) | Planned |
-| FR-FE-02: Upcoming Events Dashboard | Pending (`EventsDashboardPage`, `EventCard`) | Pending (`EventsDashboard.test.tsx`) | Planned |
-| FR-FE-03: Event Search & Filter UI | Pending (`EventSearchBar`) | Pending (`EventSearchBar.test.tsx`) | Planned |
-| FR-FE-04: Booking flow & disabled Book state | Pending (`BookTicketsModal`, `EventCard`) | Pending (`EventCard.test.tsx`) | Planned |
-| FR-FE-05: My Bookings & Cancel flow | Pending (`MyBookingsPage`) | Pending (`MyBookingsPage.test.tsx`) | Planned |
-| FR-FE-06: Admin Event & Seat Management UI | Pending (`AdminEventsPage`, `EventFormModal`) | Pending (`AdminEventsPage.test.tsx`) | Planned |
+| FR-AUTH-01: User registration | `auth.controller.ts`, `auth.service.ts`, `auth.repository.ts` | `tests/integration/auth.test.ts` | Done |
+| FR-AUTH-02: Password hashing & duplicate email check | `auth.service.ts`, `auth.repository.ts` | `tests/unit/authService.test.ts`, `tests/integration/auth.test.ts` | Done |
+| FR-AUTH-03: User login & JWT issuance | `auth.controller.ts`, `auth.service.ts` | `tests/integration/auth.test.ts` | Done |
+| FR-AUTH-04: Invalid credentials rejection (`401`) | `auth.service.ts` | `tests/unit/authService.test.ts`, `tests/integration/auth.test.ts` | Done |
+| FR-AUTH-05: JWT authentication middleware | `middleware/authenticate.ts` | `tests/unit/authMiddleware.test.ts`, `tests/integration/auth.test.ts` | Done |
+| FR-AUTH-06: Admin RBAC authorization middleware | `middleware/authenticate.ts` (`authorizeRole`) | `tests/unit/authMiddleware.test.ts`, `tests/integration/events.test.ts` | Done |
+| FR-EVT-01: Event model & schema constraints | `prisma/schema.prisma`, `event.schemas.ts` | `tests/integration/events.test.ts` | Done |
+| FR-EVT-02: Create event & unique eventCode (`POST /api/events`) | `event.controller.ts`, `event.service.ts`, `event.repository.ts` | `tests/unit/eventService.test.ts`, `tests/integration/events.test.ts` | Done |
+| FR-EVT-03: List upcoming events (`GET /api/events`) | `event.service.ts`, `event.repository.ts` | `tests/integration/events.test.ts` | Done |
+| FR-EVT-04: Search & filter events (`GET /api/events/search`) | `event.service.ts`, `event.repository.ts` | `tests/integration/eventSearch.test.ts` | Done |
+| FR-EVT-05: Update event & unique code check (`PUT /api/events/:id`) | `event.service.ts`, `event.repository.ts` | `tests/unit/eventService.test.ts`, `tests/integration/events.test.ts` | Done |
+| FR-EVT-06: Delete event (`DELETE /api/events/:id`) | `event.service.ts`, `event.repository.ts` | `tests/integration/events.test.ts` | Done |
+| FR-EVT-07: Add seats atomically (`POST /api/events/:id/add-seats`) | `event.service.ts`, `event.repository.ts` | `tests/integration/events.test.ts` | Done |
+| FR-BKG-01: Book tickets endpoint (`POST /api/events/:id/book`) | `booking.controller.ts`, `booking.service.ts` | `tests/integration/bookings.test.ts` | Done |
+| FR-BKG-02: Whole number `>= 1` ticket validation | `booking.schemas.ts`, `booking.service.ts` | `tests/unit/bookingService.test.ts`, `tests/integration/bookings.test.ts` | Done |
+| FR-BKG-03: Reject exceeding `seatsAvailable` without mutation | `booking.service.ts`, `booking.repository.ts` | `tests/unit/bookingService.test.ts`, `tests/integration/bookings.test.ts` | Done |
+| FR-BKG-04: Reject booking past events | `booking.service.ts` (injected `Clock`) | `tests/unit/bookingService.test.ts`, `tests/integration/bookings.test.ts` | Done |
+| FR-BKG-05: Transactional booking record & totalPrice snapshot | `booking.repository.ts` | `tests/integration/bookings.test.ts` | Done |
+| FR-BKG-06: View user's bookings (`GET /api/bookings/me`) | `booking.service.ts`, `booking.repository.ts` | `tests/integration/bookings.test.ts` | Done |
+| FR-BKG-07: Cancel booking ownership, timing, double-cancel rules | `booking.service.ts` | `tests/unit/bookingService.test.ts`, `tests/integration/bookings.test.ts` | Done |
+| FR-BKG-08: Transactional cancellation & seat restoration | `booking.repository.ts` | `tests/integration/bookings.test.ts` | Done |
+| FR-FE-01: Register & Login UI | `pages/RegisterPage.tsx`, `pages/LoginPage.tsx`, `context/AuthContext.tsx` | `tests/AuthForms.test.tsx` | Done |
+| FR-FE-02: Upcoming Events Dashboard | `pages/EventsPage.tsx`, `components/EventCard.tsx` | `tests/EventsDashboard.test.tsx`, `tests/EventCard.test.tsx` | Done |
+| FR-FE-03: Event Search & Filter UI | `components/EventSearchBar.tsx`, `pages/EventsPage.tsx` | `tests/EventsDashboard.test.tsx` | Done |
+| FR-FE-04: Booking flow & disabled Book state | `components/BookTicketsModal.tsx`, `components/EventCard.tsx` | `tests/EventCard.test.tsx`, `tests/EventsDashboard.test.tsx` | Done |
+| FR-FE-05: My Bookings & Cancel flow | `pages/MyBookingsPage.tsx` | `tests/MyBookingsPage.test.tsx` | Done |
+| FR-FE-06: Admin Event & Seat Management UI | `pages/AdminEventsPage.tsx`, `components/EventFormModal.tsx`, `components/AddSeatsModal.tsx` | `tests/AdminEventsPage.test.tsx` | Done |
 
